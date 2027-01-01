@@ -57,4 +57,15 @@ function copyImages() {
   return src("images/**/*", { encoding: false }).pipe(dest("public/images"));
 }
 
-exports.build = series(scssTask, jsTask, copyDist, copyHtml, copyImages);
+function copyGoogleVerification() {
+  return src("google83908894ab6b4b14.html").pipe(dest("public"));
+}
+
+exports.build = series(
+  scssTask,
+  jsTask,
+  copyDist,
+  copyHtml,
+  copyImages,
+  copyGoogleVerification,
+);
